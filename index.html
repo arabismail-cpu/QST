@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quality Services | BigChange Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bc-blue: #00AEEF;
+    --bc-navy: #003057;
+    --bc-dark: #001F3F;
+    --bc-light: #E8F7FD;
+    --bc-accent: #00AEEF;
+    --bc-mid: #0077B6;
+    --text-primary: #001F3F;
+    --text-muted: #5A7A99;
+    --border: #D0E8F5;
+    --surface: #F5FAFD;
+    --white: #FFFFFF;
+    --red: #E03E3E;
+    --green: #00875A;
+    --amber: #D97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F0F7FB;
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  /* ── HEADER ── */
+  .header {
+    background: var(--bc-dark);
+    color: white;
+    padding: 0;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 40px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-bc {
+    display: flex;
+    align-items: center;
+  }
+  .logo-bc img { height: 32px; width: auto; filter: brightness(0) invert(1); }
+  .logo-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.2);
+  }
+  .logo-qs {
+    display: flex;
+    flex-direction: column;
+  }
+  .logo-qs-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: white;
+  }
+  .logo-qs-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+  /* ── VIDEO CARDS ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .video-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+  .video-card:hover { box-shadow: 0 4px 20px rgba(0,174,239,0.15); transform: translateY(-2px); }
+  .video-thumb {
+    background: var(--bc-dark);
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+  .play-btn {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: rgba(0,174,239,0.92);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .play-btn svg { width: 20px; height: 20px; fill: white; margin-left: 3px; }
+  .video-info { padding: 14px 16px; }
+  .video-info h3 { font-size: 14px; margin-bottom: 4px; }
+  .video-info p { font-size: 12.5px; }
+  /* ── SUPPORT PILLAR ── */
+  .support-pillar {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .pillar-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--bc-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .pillar-body h3 { font-size: 15px; margin-bottom: 6px; }
+  .pillar-body p { font-size: 13.5px; }
+  .header-meta {
+    text-align: right;
+    padding-top: 4px;
+  }
+  .header-meta p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+  .header-meta strong {
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+  .header-hero {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 40px 44px;
+  }
+  .header-hero h1 {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: white;
+    max-width: 560px;
+    margin-bottom: 12px;
+  }
+  .header-hero h1 span { color: var(--bc-blue); }
+  .header-hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+  }
+  /* ── NAV ── */
+  .nav-tabs {
+    background: var(--bc-navy);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    user-select: none;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+  }
+  .nav-tab:hover { color: rgba(255,255,255,0.85); }
+  .nav-tab.active { color: var(--bc-blue); border-bottom-color: var(--bc-blue); }
+  /* ── SECTIONS ── */
+  .section { display: none; }
+  .section.active { display: block; }
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 40px 60px;
+  }
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .card-grid .card { margin-bottom: 0; }
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bc-blue);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+  p { color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+  /* ── PAIN POINTS ── */
+  .pain-card {
+    border-left: 3px solid var(--red);
+    border-radius: 0 12px 12px 0;
+    background: #FFF8F8;
+    border-top: 1px solid #FBE0E0;
+    border-right: 1px solid #FBE0E0;
+    border-bottom: 1px solid #FBE0E0;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .pain-card h3 { color: #B52222; font-size: 15px; margin-bottom: 6px; }
+  .pain-card p { color: #7A3030; font-size: 13.5px; }
+  /* ── BENEFIT CARDS ── */
+  .benefit-card {
+    border-left: 3px solid var(--bc-blue);
+    border-radius: 0 12px 12px 0;
+    background: #F0F8FE;
+    border-top: 1px solid #C8E8F8;
+    border-right: 1px solid #C8E8F8;
+    border-bottom: 1px solid #C8E8F8;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .benefit-card h3 { color: var(--bc-navy); font-size: 15px; margin-bottom: 6px; }
+  .benefit-card p { color: #1A4A6E; font-size: 13.5px; }
+  .benefit-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--bc-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    font-size: 18px;
+  }
+  /* ── FEATURE GRID ── */
+  .feature-tile {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .feature-tile:hover {
+    box-shadow: 0 4px 20px rgba(0,174,239,0.12);
+    transform: translateY(-2px);
+  }
+  .feature-tile h3 { font-size: 15px; margin-bottom: 8px; }
+  .feature-tile p { font-size: 13px; }
+  /* ── COMPARISON TABLE ── */
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .comparison-table th {
+    padding: 14px 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    background: var(--bc-dark);
+    color: white;
+  }
+  .comparison-table th:first-child { border-radius: 10px 0 0 0; }
+  .comparison-table th:last-child { border-radius: 0 10px 0 0; }
+  .comparison-table th.highlight { background: var(--bc-blue); }
+  .comparison-table td {
+    padding: 13px 20px;
+    border-bottom: 1px solid #EEF4F8;
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+  .comparison-table td:first-child { color: var(--text-primary); font-weight: 500; }
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table tr:nth-child(even) td { background: var(--surface); }
+  .check { color: var(--green); font-size: 16px; }
+  .cross { color: var(--red); font-size: 16px; }
+  .neutral { color: var(--amber); font-size: 16px; }
+  /* ── NEXT STEPS ── */
+  .step-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 12px;
+  }
+  .step-num {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bc-blue);
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body h3 { font-size: 15px; margin-bottom: 4px; }
+  .step-body p { font-size: 13.5px; }
+  /* ── QUOTE BLOCK ── */
+  .quote-block {
+    background: var(--bc-light);
+    border-left: 3px solid var(--bc-blue);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    color: var(--bc-navy);
+    font-style: italic;
+  }
+  /* ── STAT ROW ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-tile {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-tile .stat-num {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--bc-blue);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-tile .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  /* ── SUMMARY TIMELINE ── */
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 24px;
+    position: relative;
+  }
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 38px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bc-light);
+    border: 2px solid var(--bc-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+  .timeline-body { padding-top: 6px; }
+  .timeline-body h3 { font-size: 14.5px; margin-bottom: 4px; }
+  .timeline-body p { font-size: 13px; }
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    background: var(--bc-light);
+    color: var(--bc-mid);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 2px 3px 2px 0;
+  }
+  /* ── CTA ── */
+  .cta-bar {
+    background: var(--bc-dark);
+    border-radius: 14px;
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .cta-bar h3 { color: white; font-size: 18px; margin-bottom: 6px; }
+  .cta-bar p { color: rgba(255,255,255,0.55); font-size: 13.5px; }
+  .cta-btn {
+    background: var(--bc-blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .cta-btn:hover { background: #0099D6; }
+  /* ── RESPONSIVE ── */
+  @media(max-width:600px){
+    .content { padding: 28px 20px 50px; }
+    .header-inner, .header-hero { padding: 24px 20px 0; }
+    .header-hero { padding: 28px 20px 34px; }
+    .nav-inner { padding: 0 20px; }
+    .stat-row { grid-template-columns: repeat(2,1fr); }
+    .header-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-row">
+      <div class="logo-bc">
+        <img src="https://cdn.prod.website-files.com/652cf498161daabd6b40ba1b/67ab22b71528288604bc325e_BigChange-Horz_RGB_EnergyBlue.svg" alt="BigChange" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\'color:white;font-weight:700;font-size:16px;letter-spacing:-0.5px\'>BigChange</span>'">
+      </div>
+      <div class="logo-divider"></div>
+      <div class="logo-qs">
+        <img src="https://qestmould.com/wp-content/uploads/2023/03/Quality-Service-Today-Logo.png" alt="Quality Services Today" style="height:36px;width:auto;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=\'logo-qs-name\'>Quality Services Today</span><span class=\'logo-qs-sub\'>qestmould.com</span>'">
+      </div>
+    </div>
+    <div class="header-meta">
+      <p><strong>Meeting date:</strong> 30 March 2025</p>
+      <p><strong>Location:</strong> Bradford (in-person)</p>
+      <p><strong>Prepared by:</strong> Arab Ismail, BigChange</p>
+    </div>
+  </div>
+  <div class="header-hero">
+    <h1>A platform built to grow <span>with your business</span></h1>
+    <p>This document summarises today's meeting, the challenges we discussed, and how BigChange addresses them directly.</p>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav-tabs">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+    <button class="nav-tab" onclick="showSection('pain')">Your Challenges</button>
+    <button class="nav-tab" onclick="showSection('features')">How BigChange Helps</button>
+    <button class="nav-tab" onclick="showSection('compare')">BigChange vs JobLogic</button>
+    <button class="nav-tab" onclick="showSection('support')">Support &amp; Community</button>
+    <button class="nav-tab" onclick="showSection('summary')">Meeting Summary</button>
+    <button class="nav-tab" onclick="showSection('next')">Next Steps</button>
+  </div>
+</nav>
+
+<!-- ─── SECTION: OVERVIEW ─── -->
+<section class="section active" id="s-overview">
+  <div class="content">
+    <div class="section-label">At a glance</div>
+    <h2>What we covered today</h2>
+
+    <div class="stat-row">
+      <div class="stat-tile">
+        <span class="stat-num">~50</span>
+        <span class="stat-label">Operatives in the field</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-num">~40</span>
+        <span class="stat-label">Company vans on the road</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-num">2-way</span>
+        <span class="stat-label">Sage 50 integration included</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label">UK-based support, no charge</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>About Quality Services Today</h3>
+      <p>Quality Services Today is a Bradford-based specialist in residential mould and damp remediation, working primarily for housing associations and local councils. With around 50 operatives across 40 vans, they carry out surveys, rectification work, and increasingly minor repair services including plastering, rendering, brickwork, and ventilation installation. Work comes in via email from clients, each with their own schedule of rates and response-time requirements.</p>
+      <div style="margin-top:14px;">
+        <span class="tag">Mould &amp; Damp</span>
+        <span class="tag">Housing Associations</span>
+        <span class="tag">Councils</span>
+        <span class="tag">Minor Repairs</span>
+        <span class="tag">Ventilation / Extractor Fans</span>
+        <span class="tag">Bradford &amp; Surrounds</span>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Current setup</h3>
+        <p>JobLogic (adopted November 2024), with invoices exported to <strong style="color:var(--text-primary)">Sage 50</strong> via manual import/export. No native two-way sync currently in place.</p>
+      </div>
+      <div class="card">
+        <h3>Growth trajectory</h3>
+        <p>Quality Services is actively expanding into additional repair services and ventilation work. They need a platform that can scale with them, not one they will quickly outgrow.</p>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <h3>Ready to see more?</h3>
+        <p>We would love to invite you and your team to our Leeds office to meet the people who will support you day-to-day.</p>
+      </div>
+      <a href="https://www.bigchange.com/demo" class="cta-btn" target="_blank">Book a Follow-up</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION: PAIN POINTS ─── -->
+<section class="section" id="s-pain">
+  <div class="content">
+    <div class="section-label">Challenges identified</div>
+    <h2>What is not working with JobLogic</h2>
+    <p style="margin-bottom:24px;">Through our conversation today, a clear picture emerged of the friction points you are experiencing. These are not minor niggles, they are affecting day-to-day operations.</p>
+
+    <div class="pain-card">
+      <h3>Inflexible forms and worksheets</h3>
+      <p>Making changes to worksheets or forms in JobLogic is slow, complicated, and often requires external support. You cannot quickly adapt your processes as your services evolve, which is a significant constraint as you move into new repair types and ventilation work.</p>
+    </div>
+
+    <div class="pain-card">
+      <h3>Poor, costly customer support</h3>
+      <p>JobLogic's support team is based abroad and charges for ongoing help. When issues arise, you are left waiting. You were also promised a proactive account manager at the point of sale, which has not materialised.</p>
+    </div>
+
+    <div class="pain-card">
+      <h3>Charging for every automation</h3>
+      <p>Basic automations, including the Sage integration you need, come with additional costs on top of your subscription. This means features you rely on are either out of reach or eating into your budget.</p>
+    </div>
+
+    <div class="pain-card">
+      <h3>Features exist but nobody helps you use them</h3>
+      <p>Throughout our conversation, several times you noted that JobLogic may have a feature, but you have never used it or had the support to set it up. Stock management was one example. This points to a support and onboarding gap, not a software gap.</p>
+    </div>
+
+    <div class="pain-card">
+      <h3>No real-time sync between office and field</h3>
+      <p>Operatives have to refresh or re-enter data before changes made in the office are visible to them. This creates delays, errors, and extra steps in the day-to-day workflow.</p>
+    </div>
+
+    <div class="pain-card">
+      <h3>Tenant access and communication is manual</h3>
+      <p>Recording contact attempts, managing tenant confirmations, and chasing access are all handled manually. With your SLA obligations to housing associations, this creates risk and unnecessary admin overhead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION: FEATURES ─── -->
+<section class="section" id="s-features">
+  <div class="content">
+    <div class="section-label">How BigChange helps</div>
+    <h2>Built around your way of working</h2>
+    <p style="margin-bottom:24px;">Every feature we showed you today is included in your subscription at no extra charge. Here is how BigChange directly addresses the challenges you raised.</p>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">📋</div>
+      <h3>Instant, fully customisable worksheets</h3>
+      <p>Build your own workflows, prompts, and mandatory fields in minutes, not weeks. Add a new question, make it mandatory, and it goes live instantly. We demonstrated this live today, creating a mould and damp job type from scratch during the session. Conditional branching means the form adapts based on what operatives enter, ensuring the right data is always captured.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">🇬🇧</div>
+      <h3>UK-based support, available 24/7, at no extra cost</h3>
+      <p>Our RoadCrew support team is based in the UK and answers calls around the clock. You will be introduced to your dedicated account manager before the contract is even signed. You will also get access to BigChange University for structured training, plus regular in-person customer events at our Leeds office where you can spend the morning with our team getting set up on new features.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">🔗</div>
+      <h3>Two-way Sage 50 integration, included</h3>
+      <p>Once you approve an invoice in BigChange, a single click pushes it directly into Sage 50. No exports, no imports, no manual re-keying. This replaces the current process of exporting from JobLogic and importing into Sage entirely.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">📱</div>
+      <h3>Real-time office-to-field synchronisation</h3>
+      <p>Any note, job update, or schedule change made in the office appears instantly on the operative's app. No need to refresh or re-enter. We demonstrated this live during the session, adding a note in the office and watching it appear on the mobile device within seconds.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">📍</div>
+      <h3>Integrated vehicle tracking with timesheet cross-referencing</h3>
+      <p>BigChange tracks your fleet and automatically cross-references location data with timesheet entries. Any discrepancies are flagged in a report. Operatives receive a daily driver behaviour score, giving you a passive way to manage road safety across your fleet.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">🏠</div>
+      <h3>Tenant communication and access management</h3>
+      <p>Automated confirmation alerts are sent to tenants by text or email ahead of visits. A live view shows which jobs have been confirmed and which have not, flagging access risk before the day. Every contact attempt is timestamped against the job. This is directly relevant to your SLA obligations and the challenge of recording proof of contact attempts.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">🗓️</div>
+      <h3>Smart scheduling and route optimisation</h3>
+      <p>Drag-and-drop scheduling across daily, weekly, and monthly views. Bulk schedule up to 1,000 jobs at once, with the system suggesting routes based on operative location, skills, and diary. Individual routes can then be optimised. Jobs can be locked to fixed times, with remaining work scheduled around them. Operative start times can be set flexibly, including rules for when the first job cannot begin before a tenant is available.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">🏢</div>
+      <h3>Client portal for housing associations</h3>
+      <p>Your housing association clients can log in to view job history, track progress, and submit new work requests directly. You control exactly what they can see and do. This removes a layer of email admin and gives your clients the transparency they expect.</p>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-icon">📦</div>
+      <h3>Stock management (when you are ready)</h3>
+      <p>BigChange includes stock management for van-based stock tracking. We would not recommend implementing everything on day one. When you are ready to add this, come and spend a morning with us in Leeds and we will get it set up with you in person.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── SECTION: COMPARISON ─── -->
+<section class="section" id="s-compare">
+  <div class="content">
+    <div class="section-label">Side by side</div>
+    <h2>BigChange vs JobLogic</h2>
+    <p style="margin-bottom:24px;">Based on what you shared today about your experience with JobLogic and what we demonstrated of BigChange.</p>
+
+    <div style="overflow-x:auto; border-radius:12px; border:1px solid var(--border);">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th style="width:32%">Area</th>
+            <th style="width:34%">JobLogic</th>
+            <th class="highlight" style="width:34%">BigChange</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>UK-based customer support</td>
+            <td><span class="cross">✗</span> Support team is based abroad</td>
+            <td><span class="check">✓</span> Leeds-based, 24/7, no charge</td>
+          </tr>
+          <tr>
+            <td>Dedicated account manager</td>
+            <td><span class="cross">✗</span> Promised but not delivered</td>
+            <td><span class="check">✓</span> Introduced before contract signed</td>
+          </tr>
+          <tr>
+            <td>Worksheet customisation</td>
+            <td><span class="cross">✗</span> Slow, often requires support</td>
+            <td><span class="check">✓</span> Live in minutes, done in-house</td>
+          </tr>
+          <tr>
+            <td>Sage 50 two-way integration</td>
+            <td><span class="neutral">~</span> Available but charged extra</td>
+            <td><span class="check">✓</span> Included, one-click sync</td>
+          </tr>
+          <tr>
+            <td>Automations</td>
+            <td><span class="cross">✗</span> Charged per automation</td>
+            <td><span class="check">✓</span> Included in subscription</td>
+          </tr>
+          <tr>
+            <td>Real-time office-to-field sync</td>
+            <td><span class="cross">✗</span> Requires refresh or re-entry</td>
+            <td><span class="check">✓</span> Instant, demonstrated live</td>
+          </tr>
+          <tr>
+            <td>Tenant confirmation &amp; alerts</td>
+            <td><span class="neutral">~</span> Basic functionality</td>
+            <td><span class="check">✓</span> Automated, branded, with tracking link</td>
+          </tr>
+          <tr>
+            <td>Vehicle tracking</td>
+            <td><span class="neutral">~</span> Available as add-on</td>
+            <td><span class="check">✓</span> Built-in, cross-references timesheets</td>
+          </tr>
+          <tr>
+            <td>Client portal</td>
+            <td><span class="neutral">~</span> Limited</td>
+            <td><span class="check">✓</span> Full portal, configurable per client</td>
+          </tr>
+          <tr>
+            <td>Stock management</td>
+            <td><span class="neutral">~</span> Available, unused due to lack of support</td>
+            <td><span class="check">✓</span> Included, guided setup in Leeds</td>
+          </tr>
+          <tr>
+            <td>In-person customer events</td>
+            <td><span class="cross">✗</span> Not offered</td>
+            <td><span class="check">✓</span> Monthly events at Leeds HQ</td>
+          </tr>
+          <tr>
+            <td>Schedule of rates</td>
+            <td><span class="check">✓</span> Supported</td>
+            <td><span class="check">✓</span> Supported, per client</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION: SUPPORT & COMMUNITY ─── -->
+<section class="section" id="s-support">
+  <div class="content">
+    <div class="section-label">People, not just software</div>
+    <h2>UK-based support and a community built around you</h2>
+    <p style="margin-bottom:28px;">One of the biggest differentiators between BigChange and every other field service platform is the people behind it. Here is what that looks like in practice.</p>
+
+    <div class="support-pillar">
+      <div class="pillar-icon">🇬🇧</div>
+      <div class="pillar-body">
+        <h3>24/7 UK-based RoadCrew support</h3>
+        <p>Our RoadCrew customer support team is based in the UK and available around the clock, every day of the year. Whether it is your office team at 9am or a field operative with an issue at 6pm, there is a real person in the UK who answers. No overseas call centres, no ticket queues, no charge for calling.</p>
+      </div>
+    </div>
+
+    <div class="support-pillar">
+      <div class="pillar-icon">👤</div>
+      <div class="pillar-body">
+        <h3>A dedicated account manager for the lifetime of your contract</h3>
+        <p>You will be introduced to your account manager early in the process, so by the time you go live you already have a relationship in place. They are not a one-off contact. They stay with you for the lifetime of your contract, proactively helping you get more from the platform and ensuring you are never left to figure things out alone.</p>
+      </div>
+    </div>
+
+    <div class="support-pillar">
+      <div class="pillar-icon">🎓</div>
+      <div class="pillar-body">
+        <h3>BigChange University and on-demand training</h3>
+        <p>Unlimited access to a structured learning programme covering every part of the platform. Alongside this, our Help Centre is packed with step-by-step guides, tutorial videos, and in-app walkthroughs. Your team can upskill at their own pace, at any time, without waiting for a support call.</p>
+      </div>
+    </div>
+
+    <div class="support-pillar">
+      <div class="pillar-icon">🤝</div>
+      <div class="pillar-body">
+        <h3>In-person onboarding at our Leeds office</h3>
+        <p>We invite every new customer to spend time with us in Leeds during implementation. You will meet your implementation team, your account manager, and the RoadCrew support team in person before you go live. When you want to activate a new feature down the line, such as stock management, you can come back and spend a morning with us getting it set up properly.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:36px; margin-bottom:16px;">
+      <div class="section-label">See it for yourself</div>
+      <h2 style="margin-bottom:8px;">BigChange customer success events</h2>
+      <p style="margin-bottom:24px;">Every month, we bring our customers together at our Leeds office for a day of networking, platform development sessions, and direct access to BigChange experts. These are not sales events. They are working days where customers leave with new features configured, new contacts made, and a clearer roadmap for their platform. The videos below give you a genuine feel for what these days look like.</p>
+    </div>
+
+    <div class="video-grid">
+      <a class="video-card" href="https://youtu.be/_tyeUJ9jp94?si=lHzJv08D1tsw2OaP" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/_tyeUJ9jp94/hqdefault.jpg" alt="BigChange Customer Event" onerror="this.style.display='none'">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Customer success event</h3>
+          <p>See how BigChange customers spend the day with the team at Leeds HQ.</p>
+        </div>
+      </a>
+
+      <a class="video-card" href="https://youtu.be/BkQMz8lV56o?si=MVi8CiehrVtNWekQ" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/BkQMz8lV56o/hqdefault.jpg" alt="BigChange Customer Event" onerror="this.style.display='none'">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Community and networking</h3>
+          <p>BigChange customers share their experience of the event days and the community.</p>
+        </div>
+      </a>
+
+      <a class="video-card" href="https://youtu.be/VCjylEE96S0?si=QCrTJmnWxwP75if7" target="_blank" rel="noopener">
+        <div class="video-thumb">
+          <img src="https://img.youtube.com/vi/VCjylEE96S0/hqdefault.jpg" alt="BigChange Customer Event" onerror="this.style.display='none'">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Platform development sessions</h3>
+          <p>How customers use event days to develop their BigChange setup with expert support.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="card" style="background:var(--bc-light);border-color:#B8DFF5;">
+      <h3 style="color:var(--bc-navy);">What this means for Quality Services Today</h3>
+      <p style="color:#1A4A6E;">Given the experience you have had with JobLogic, where support was hard to reach and features went unused, the BigChange model is a direct answer to that frustration. You will never be left to muddle through. From the moment you join, you have a named person responsible for your success, a team available around the clock, and a community of businesses doing similar work who you can learn from at our monthly events.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION: MEETING SUMMARY ─── -->
+<section class="section" id="s-summary">
+  <div class="content">
+    <div class="section-label">What we covered</div>
+    <h2>Meeting summary</h2>
+    <p style="margin-bottom:28px;">A walkthrough of the key topics and demonstrations from today's in-person session in Bradford.</p>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">📱</div>
+      <div class="timeline-body">
+        <h3>Mobile app walkthrough</h3>
+        <p>We walked through the operative-facing app, covering job lists, real-time updates from the office, unscheduled job visibility by location, and two-way messaging. We demonstrated how instantly changes made in the office appear on the device, which contrasted directly with the refresh issue you experience in JobLogic.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">📋</div>
+      <div class="timeline-body">
+        <h3>Mould and damp job type, built live</h3>
+        <p>Dave created a mould and damp worksheet in BigChange during the session, pulling on his knowledge of how companies like Kenwoods approach the same type of work. We covered photo capture with GPS stamping and annotation, mandatory prompts, conditional branching, and how the operative journey can be enforced end-to-end.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">🗓️</div>
+      <div class="timeline-body">
+        <h3>Scheduling and diary management</h3>
+        <p>We demonstrated daily, weekly, and monthly views, drag-and-drop scheduling, bulk route optimisation across up to 1,000 jobs, locked job times, and the ability to optimise routes around fixed appointments. We also covered the scenario of operatives with flexible start times based on when tenants are available.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">🏠</div>
+      <div class="timeline-body">
+        <h3>Tenant confirmation and access management</h3>
+        <p>We showed the automated confirmation email and text flow, the calendar-style confirmed-vs-unconfirmed view, and how contact attempts are timestamped on the job. The option to add a cancel or opt-out question within the confirmation link was discussed and is buildable.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">🏢</div>
+      <div class="timeline-body">
+        <h3>CRM and client portal</h3>
+        <p>We covered contact creation pulling from Google data, grouping by client type, custom fields at group level (for example, flagging properties with children), access hour restrictions feeding into scheduling, and how to give housing association clients their own portal login. The portal lets clients view job history, financials, and submit new work requests.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">🔗</div>
+      <div class="timeline-body">
+        <h3>Sage 50 and integrations</h3>
+        <p>We discussed the current manual export-import workflow with Sage and confirmed BigChange's two-way integration replaces this entirely. Dave also flagged that BigChange has a partner who has built a direct connection into NAC software, which is relevant given the housing association context.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item" style="padding-bottom:0;">
+      <div class="timeline-dot">🇬🇧</div>
+      <div class="timeline-body">
+        <h3>Support model and next steps</h3>
+        <p>We discussed the BigChange support model in detail, including UK-based 24/7 RoadCrew support, a dedicated account manager introduced early in the process, in-person onboarding at our Leeds office, and ongoing monthly customer events. This directly addressed the experience you have had with JobLogic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION: NEXT STEPS ─── -->
+<section class="section" id="s-next">
+  <div class="content">
+    <div class="section-label">Where we go from here</div>
+    <h2>Proposed next steps</h2>
+    <p style="margin-bottom:24px;">We want to make sure you have everything you need to make a confident decision. Here is what we suggest.</p>
+
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Visit BigChange in Leeds</h3>
+        <p>Come and meet the team who will actually support you, including implementation, account management, and customer support. You will get a feel for the culture and can ask questions directly to the people you will be working with day-to-day.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Tailored demo of your specific workflows <span style="font-size:12px;font-weight:400;color:var(--text-muted);">(optional)</span></h3>
+        <p>If anything from today's session requires further exploration, we can build out a more detailed demonstration using your own job types, schedule of rates structure, and tenant communication templates. This step is entirely optional if what you have seen today already gives you the confidence you need.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Commercial proposal</h3>
+        <p>Once you are happy with what you have seen, we will put together a clear proposal based on your team size, the features you need, and a phased implementation plan that does not disrupt your operation.</p>
+      </div>
+    </div>
+
+    <div class="cta-bar" style="margin-top:32px;">
+      <div>
+        <h3>Speak to Arab directly</h3>
+        <p>Arab Ismail, Account Executive, BigChange. Based in Leeds.</p>
+      </div>
+      <a href="https://www.bigchange.com/demo" class="cta-btn" target="_blank">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
